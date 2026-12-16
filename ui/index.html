@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AXO</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="backdrop" aria-hidden="true"></div>
+
+  <div class="app">
+    <aside class="glass sidebar">
+      <div class="brand">AXO</div>
+      <button class="new-chat" id="newChat">+ New chat</button>
+      <ul class="convo-list" id="convoList"></ul>
+      <div class="sidebar-foot">Local · 127.0.0.1</div>
+    </aside>
+
+    <main class="glass chat">
+      <header class="chat-head">
+        <h1 id="chatTitle">New chat</h1>
+        <span class="status" id="status">Idle</span>
+      </header>
+
+      <section class="messages" id="messages" aria-live="polite"></section>
+
+      <form class="composer glass" id="composer">
+        <input id="input" type="text" placeholder="Ask AXO anything…" autocomplete="off" />
+        <button type="submit" class="send">Send</button>
+      </form>
+    </main>
+
+    <aside class="glass approvals" id="approvals">
+      <h2>Approvals</h2>
+      <p class="muted" id="noApprovals">Nothing waiting. Risky actions appear here.</p>
+      <div id="approvalList"></div>
+    </aside>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
