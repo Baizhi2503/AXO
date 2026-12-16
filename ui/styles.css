@@ -1,8 +1,8 @@
 :root {
-  --bg: #07080c;
-  --text: #e9ecf3;
-  --muted: #8a90a0;
-  --accent: #7cc4ff;
+  --bg: #0b0814;
+  --text: #ece9f7;
+  --muted: #958fae;
+  --accent: #b996ff;
   --danger: #ff7a7a;
   --ok: #7affc1;
   --glass: rgba(255, 255, 255, 0.06);
@@ -27,9 +27,9 @@ html, body {
   position: fixed;
   inset: -20%;
   background:
-    radial-gradient(40% 40% at 20% 20%, rgba(124, 196, 255, 0.22), transparent 70%),
-    radial-gradient(35% 35% at 80% 70%, rgba(122, 255, 193, 0.14), transparent 70%),
-    radial-gradient(30% 30% at 60% 10%, rgba(190, 140, 255, 0.14), transparent 70%);
+    radial-gradient(40% 40% at 25% 25%, rgba(150, 90, 255, 0.35), transparent 70%),
+    radial-gradient(35% 35% at 80% 70%, rgba(90, 120, 255, 0.22), transparent 70%),
+    radial-gradient(30% 30% at 60% 10%, rgba(200, 120, 255, 0.18), transparent 70%);
   filter: blur(40px);
   animation: drift 24s var(--ease) infinite alternate;
   z-index: -1;
@@ -237,6 +237,57 @@ html, body {
   background: none;
   border: none;
   cursor: pointer;
+}
+
+/* Brand */
+.brand { display: flex; align-items: center; gap: 10px; }
+.logo {
+  display: grid; place-items: center;
+  width: 26px; height: 26px; border-radius: 8px;
+  background: linear-gradient(135deg, var(--accent), #6f8bff);
+  color: #fff; font-size: 0.8rem; font-weight: 700; letter-spacing: 0;
+}
+.nav-label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; }
+
+/* Welcome screen */
+.hero {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 18px; flex: 1; padding: 24px;
+  transition: opacity 0.35s var(--ease);
+}
+.hero.hidden { display: none; }
+.hero h2 { margin: 0; font-weight: 500; font-size: 1.4rem; }
+.orb {
+  width: 84px; height: 84px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff, #c9a8ff 30%, #5a4ba8 70%, #1a1240);
+  box-shadow: 0 0 60px rgba(160, 110, 255, 0.55);
+  animation: float 6s var(--ease) infinite alternate;
+}
+@keyframes float { to { transform: translateY(-8px); } }
+.chips { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+.chip {
+  font: inherit; font-size: 0.85rem; color: var(--text);
+  padding: 8px 14px; border-radius: 999px; cursor: pointer;
+  background: rgba(255, 255, 255, 0.06); border: 1px solid var(--glass-edge);
+  transition: background 0.2s, transform 0.2s var(--ease);
+}
+.chip:hover { background: rgba(185, 150, 255, 0.18); transform: translateY(-1px); }
+
+/* Composer: prompt row on top, toolbar below */
+.composer { flex-direction: column; align-items: stretch; gap: 6px; padding: 14px 16px 10px; }
+.prompt-row { display: flex; align-items: center; gap: 10px; }
+.spark { color: var(--accent); font-size: 1rem; }
+.toolbar { display: flex; justify-content: space-between; align-items: center; }
+.tools { display: flex; gap: 6px; }
+.tool {
+  font: inherit; font-size: 0.8rem; color: var(--muted);
+  background: none; border: none; padding: 6px 8px; border-radius: 8px; cursor: pointer;
+}
+.tool:hover { color: var(--text); background: rgba(255, 255, 255, 0.06); }
+.send {
+  width: 34px; height: 34px; padding: 0; border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), #6f8bff); border: none; color: #fff;
+  font-size: 1rem; cursor: pointer;
 }
 
 @media (max-width: 900px) {

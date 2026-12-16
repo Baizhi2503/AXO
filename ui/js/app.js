@@ -15,9 +15,14 @@ class ChatApp {
     this.status = $("#status");
     this.title = $("#chatTitle");
 
+    this.hero = $("#hero");
+
     this.store.onChange(() => this.render());
     $("#newChat").addEventListener("click", () => this.store.create());
     $("#composer").addEventListener("submit", (e) => this.#onSubmit(e));
+    document.querySelectorAll(".chip").forEach((chip) =>
+      chip.addEventListener("click", () => this.send(chip.dataset.prompt))
+    );
   }
 
   start() {
@@ -28,6 +33,7 @@ class ChatApp {
     const convo = this.store.active;
     this.title.textContent = convo.title;
     this.messages.replaceAll(convo.messages);
+    this.hero.classList.toggle("hidden", convo.messages.length > 0);
     this.list.render();
   }
 
@@ -43,6 +49,7 @@ class ChatApp {
   async send(prompt) {
     const convo = this.store.ensureActive();
     convo.addMessage("user", prompt);
+    this.hero.classList.add("hidden");
     this.messages.append("user", prompt);
     this.list.render();
     this.title.textContent = convo.title;

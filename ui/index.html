@@ -11,9 +11,12 @@
 
   <div class="app">
     <aside class="glass sidebar">
-      <div class="brand">AXO</div>
+      <div class="brand"><span class="logo">A</span>AXO</div>
       <button class="new-chat" id="newChat">+ New chat</button>
-      <ul class="convo-list" id="convoList"></ul>
+      <nav class="nav">
+        <span class="nav-label">Chats</span>
+        <ul class="convo-list" id="convoList"></ul>
+      </nav>
       <div class="sidebar-foot">Local · 127.0.0.1</div>
     </aside>
 
@@ -23,11 +26,30 @@
         <span class="status" id="status">Idle</span>
       </header>
 
+      <section class="hero" id="hero">
+        <div class="orb" aria-hidden="true"></div>
+        <h2>Ready to build something?</h2>
+        <div class="chips">
+          <button type="button" class="chip" data-prompt="Summarise the latest alert">Summarise alert</button>
+          <button type="button" class="chip" data-prompt="Brainstorm a plan for my next feature">Brainstorm</button>
+          <button type="button" class="chip" data-prompt="Draft a Sigma rule for failed logins">Draft a rule</button>
+        </div>
+      </section>
+
       <section class="messages" id="messages" aria-live="polite"></section>
 
       <form class="composer glass" id="composer">
-        <input id="input" type="text" placeholder="Ask AXO anything…" autocomplete="off" />
-        <button type="submit" class="send">Send</button>
+        <div class="prompt-row">
+          <span class="spark" aria-hidden="true">✦</span>
+          <input id="input" type="text" placeholder="Ask AXO anything…" autocomplete="off" />
+        </div>
+        <div class="toolbar">
+          <div class="tools">
+            <button type="button" class="tool">Attach</button>
+            <button type="button" class="tool">Settings</button>
+          </div>
+          <button type="submit" class="send" aria-label="Send">↑</button>
+        </div>
       </form>
     </main>
 
